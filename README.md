@@ -90,7 +90,7 @@ This installation assumes you have a minimal working system! Firstly install all
 sudo pacman -S hyprland hyprlock hypridle waybar swaync alacritty cava rofi peaclock pavucontrol thunar zsh ttf-cascadia-code ttf-cascadia-code-nerd
 ```
 
-For spotify theme install [spicetify](), browser is [zen]() by default, you can change it in `.config/hypr/configs/binds.conf`.
+For spotify theme install [spicetify](), browser is [firefox]() by default, you can change it in `.config/hypr/configs/binds.conf`.
 
 Now clone & run the installer:
 
@@ -102,10 +102,10 @@ cd dotfiles
 
 ## Uninstallation
 
-Just run `restore` script, it will restore all your previous config files stored at `~/.local/old`.
+Just run `remove` script, it will restore all your previous config files stored at `~/.local/old`.
 
 ```sh
-./restore
+./remove
 ```
 
 ## Something doesnt work?
