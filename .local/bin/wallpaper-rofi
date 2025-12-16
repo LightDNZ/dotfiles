@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+
+import os
+import subprocess
+
+WALLPAPER_DIR = "/home/gabriel/media/pictures/wallpapers"
+ROFI_THEME = "/home/gabriel/.config/rofi/themes/wallpapers.rasi"
+
+EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
+
+def get_wallpapers():
+    return sorted([
+        f for f in os.listdir(WALLPAPER_DIR)
+        if f.lower().endswith(EXTENSIONS)
+    ])
+
+def rofi_menu(wallpapers):
+    # Formato: "nome\0icon\x1fcaminho"
+    entries = [
+        f"{wp}\0icon\x1f{os.path.join(WALLPAPER_DIR, wp)}"
+        for wp in wallpapers
+    ]
+
+    rofi = subprocess.Popen(
+        [
+            "rofi",
+            "-dmenu",
+            "-i",
+            "-p", "Wallpapers",
+            "-theme", ROFI_THEME,
+            "-show-icons"
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True
+    )
+
+    out, _ = rofi.communicate("\n".join(entries))
+    return out.strip()
+
+def set_wallpaper(path):
+    subprocess.run([
+        "swww", "img", path,
+        "--transition-type", "any",
+        "--transition-fps", "60",
+        "--transition-duration", "1"
+    ])
+
+def main():
+    wallpapers = get_wallpapers()
+    if not wallpapers:
+        return
+
+    choice = rofi_menu(wallpapers)
+    if not choice:
+        return
+
+    set_wallpaper(os.path.join(WALLPAPER_DIR, choice))
+
+if __name__ == "__main__":
+    main()
+
